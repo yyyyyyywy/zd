@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>维权倒计时</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      background: linear-gradient(180deg, #aac9ce 0%, #aac9ce 42%, #f3dbcf 100%);
+      color: #06171a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 42px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .title {
+      font-size: clamp(34px, 8vw, 62px);
+      line-height: 1.22;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #062b34;
+      text-shadow:
+        2px 2px 0 #ffffff,
+        -2px 2px 0 #ffffff,
+        2px -2px 0 #ffffff,
+        -2px -2px 0 #ffffff,
+        5px 5px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: clamp(14px, 3.2vw, 20px);
+      font-weight: 700;
+      color: rgba(6, 43, 52, 0.75);
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .label {
+      margin-top: 44px;
+      font-size: clamp(28px, 6.8vw, 48px);
+      line-height: 1.25;
+      font-weight: 900;
+      color: #062b34;
+      text-shadow:
+        2px 2px 0 #ffffff,
+        -2px 2px 0 #ffffff,
+        2px -2px 0 #ffffff,
+        -2px -2px 0 #ffffff,
+        4px 4px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .countdown {
+      margin-top: 30px;
+      font-size: clamp(30px, 7vw, 68px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow:
+        3px 3px 0 #062b34,
+        -2px 2px 0 #062b34,
+        2px -2px 0 #062b34,
+        -2px -2px 0 #062b34,
+        7px 7px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .rose {
+      position: fixed;
+      transform: translate(-50%, -50%) scale(0.4);
+      pointer-events: none;
+      font-size: 24px;
+      animation: rose-pop 1s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes rose-pop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(-50%, -60%) scale(1) rotate(-8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -110%) scale(0.75) rotate(12deg);
+      }
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 32px;
+      font-size: 16px;
+      color: rgba(6, 43, 52, 0.68);
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="page">
+    <section>
+      <h1 class="title">时代峰峻<br />还我左邓双人</h1>
+      <p class="hint">（点击屏幕有惊喜）</p>
+      <div class="label">维权倒计时</div>
+      <div class="countdown" id="countdown">加载中...</div>
+    </section>
+    <div class="footer">红玫瑰对我很重要</div>
+  </main>
+
+  <script>
+    const countdownEl = document.getElementById("countdown");
+
+    function getTargetDate() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 4, 22, 0, 0, 0);
+
+      if (target.getTime() <= now.getTime()) {
+        target = new Date(now.getFullYear() + 1, 4, 22, 0, 0, 0);
+      }
+
+      return target;
+    }
+
+    const targetDate = getTargetDate();
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = Math.max(0, targetDate.getTime() - now.getTime());
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownEl.textContent = `${days}天${hours}小时${minutes}分钟${seconds}秒`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.addEventListener("click", (event) => {
+      const rose = document.createElement("div");
+      rose.className = "rose";
+      rose.innerHTML = `
+        <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 58C32 58 28 49 28 42C28 35 32 30 32 30C32 30 36 35 36 42C36 49 32 58 32 58Z" fill="#2e8b57"/>
+          <path d="M31 30C23 28 18 22 18 16C18 10 23 6 29 6C33 6 36 8 38 11C40 8 43 6 47 6C53 6 58 10 58 16C58 23 51 29 43 30C43 30 46 21 40 18C37 16 33 18 31 30Z" fill="#d7263d"/>
+          <path d="M31 30C24 30 18 35 18 41C18 47 23 52 31 52C39 52 44 47 44 41C44 35 39 30 31 30Z" fill="#ef476f"/>
+          <path d="M28 41C28 38 30 36 33 36C36 36 38 38 38 41C38 44 36 46 33 46C30 46 28 44 28 41Z" fill="#ffd6de" opacity="0.45"/>
+        </svg>
+      `;
+      rose.style.left = `${event.clientX}px`;
+      rose.style.top = `${event.clientY}px`;
+      document.body.appendChild(rose);
+
+      setTimeout(() => rose.remove(), 1000);
+    });
+  </script>
+</body>
+</html>
